@@ -1,7 +1,7 @@
 /* ===== Variabel ===== */
 :root{--navy:#03045E;--ocean:#0077B6;--cyan:#00B4D8;--aqua:#90E0EF;--mist:#CAF0F8;--white:#fff;
---line:color-mix(in srgb,var(--ocean) 40%,transparent);
---dark:radial-gradient(circle at 90% 0%,color-mix(in srgb,var(--cyan) 30%,transparent),transparent 55%),linear-gradient(135deg,var(--navy),var(--ocean));
+--line:rgba(0,119,182,0.4);
+--dark:radial-gradient(circle at 90% 0%,rgba(0,180,216,0.3),transparent 55%),linear-gradient(135deg,var(--navy),var(--ocean));
 --ease:cubic-bezier(.22,1,.36,1);--sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:ui-monospace,"Cascadia Code",Consolas,monospace}
 /* ===== Dasar ===== */
 *{box-sizing:border-box;margin:0}
@@ -13,7 +13,7 @@ b{font-weight:500}
 .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
 /* ===== Navbar melayang ===== */
 .nav{position:fixed;top:12px;left:12px;right:12px;z-index:50}
-.nav-in{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1040px;margin:0 auto;padding:8px 10px 8px 22px;border-radius:99px;background:var(--dark);color:var(--mist);box-shadow:0 8px 24px color-mix(in srgb,var(--navy) 25%,transparent)}
+.nav-in{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1040px;margin:0 auto;padding:8px 10px 8px 22px;border-radius:99px;background:var(--dark);color:var(--mist);box-shadow:0 8px 24px rgba(3,4,94,0.25)}
 .brand{font-weight:700;font-size:.95rem;white-space:nowrap}
 .links{display:flex;gap:2px;font-size:.84rem}
 .links a{padding:7px 12px;border-radius:99px;color:var(--mist);opacity:.75;transition:opacity .25s,background .25s,color .25s}
@@ -31,7 +31,7 @@ b{font-weight:500}
 .pill{display:inline-block;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--aqua);border:1px solid var(--aqua);border-radius:99px;padding:5px 16px;margin-bottom:20px}
 h1{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:700;margin-bottom:16px}
 .sub{max-width:44ch;margin:0 0 20px;color:var(--mist);opacity:.8;font-size:1rem}
-.by{display:inline-block;font-size:.9rem;padding:10px 24px;border-radius:20px;line-height:1.6;border:1px solid var(--line);background:color-mix(in srgb,var(--mist) 8%,transparent)}
+.by{display:inline-block;font-size:.9rem;padding:10px 24px;border-radius:20px;line-height:1.6;border:1px solid var(--line);background:rgba(202,240,248,0.08)}
 .by b{color:var(--aqua)}
 .tape-art{width:min(560px,100%);display:block;margin:0 auto;overflow:hidden}
 .head{animation:slide 8s var(--ease) infinite alternate}
@@ -45,10 +45,10 @@ section{padding:28px 0}
 h2{font-size:1.9rem;font-weight:700;margin-bottom:14px;max-width:36ch}
 .side p{color:var(--navy);max-width:74ch;margin-bottom:10px}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;min-width:0}
-.card{background:linear-gradient(160deg,var(--white),color-mix(in srgb,var(--mist) 45%,var(--white)));border:1px solid var(--line);border-radius:16px;padding:22px;min-width:0;transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
-.card:hover{transform:translateY(-3px);border-color:var(--navy);box-shadow:0 10px 24px color-mix(in srgb,var(--navy) 12%,transparent)}
+.card{background:linear-gradient(160deg,var(--white),#E7F8FC);border:1px solid var(--line);border-radius:16px;padding:22px;min-width:0;transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
+.card:hover{transform:translateY(-3px);border-color:var(--navy);box-shadow:0 10px 24px rgba(3,4,94,0.12)}
 .card.wide{grid-column:1/-1}
-.card.hl{background:linear-gradient(160deg,color-mix(in srgb,var(--cyan) 35%,var(--white)),var(--white));border-color:var(--cyan)}
+.card.hl{background:linear-gradient(160deg,#A6E5F1,var(--white));border-color:var(--cyan)}
 .card.dark{background:var(--dark);color:var(--mist);border:0}
 .tag{display:inline-block;font-size:.68rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:6px;background:var(--cyan);color:var(--navy);margin-bottom:10px}
 .card h3{font-size:1.05rem;font-weight:700;margin-bottom:8px}
@@ -110,3 +110,5 @@ footer code{font-family:var(--mono)}
 .mini div{background:var(--mist);border-radius:12px;padding:14px 16px;font-size:.9rem}
 .mini b{display:block;color:var(--ocean);font-weight:700;margin-bottom:2px}
 @media(max-width:700px){.side{padding-right:0}.deco{display:none}.hero-grid,.foot{grid-template-columns:1fr}.hero-art{justify-self:start;max-width:320px}}
+.hero,.nav-in,footer,.card.dark,.cmp th{background-color:#03045E}
+@media(max-width:1000px){.links{background-color:#03045E}}
